@@ -1,0 +1,113 @@
+# Arch VM configuration based on the Mac AeroSpace workspace mapping.
+set $mod Mod1
+font pango:JetBrains Mono 10
+default_border pixel 2
+default_floating_border pixel 2
+gaps inner 0
+gaps outer 0
+floating_modifier $mod
+focus_follows_mouse no
+
+client.focused          #b4befe #1e1e2e #cdd6f4 #89b4fa #b4befe
+client.focused_inactive #45475a #1e1e2e #bac2de #45475a #313244
+client.unfocused        #313244 #1e1e2e #a6adc8 #313244 #313244
+client.urgent           #f38ba8 #313244 #cdd6f4 #f38ba8 #f38ba8
+client.background       #1e1e2e
+
+# App search, command search and window switching.
+bindsym $mod+space exec --no-startup-id rofi -show drun
+bindsym $mod+Shift+q kill
+bindsym $mod+f fullscreen toggle
+bindsym $mod+slash layout toggle split
+bindsym $mod+comma layout toggle tabbed stacking
+bindsym $mod+minus resize shrink width 50 px or 5 ppt
+bindsym $mod+equal resize grow width 50 px or 5 ppt
+bindsym $mod+Tab workspace back_and_forth
+bindsym $mod+Shift+Tab move workspace to output next
+
+bindsym $mod+Shift+semicolon mode "service"
+mode "service" {
+    bindsym Escape reload, mode "default"
+    bindsym r layout default, mode "default"
+    bindsym f floating toggle, mode "default"
+    # Fallback terminal in case the launcher fails; Alt+T is now workspace T.
+    bindsym t mode "default", exec --no-startup-id xterm
+}
+
+# Match the Mac's editor, PDF, notes and reference-manager assignments.
+assign [class="(?i)^cratewriting$"] X
+assign [class="(?i)(^zathura$|^org[.]pwmt[.]zathura$)"] X
+assign [class="(?i)^obsidian$"] O
+assign [class="(?i)^zotero$"] Z
+
+exec_always --no-startup-id xrdb -merge ~/.Xresources
+
+bar {
+    position bottom
+    font pango:JetBrains Mono 10
+    tray_output none
+    colors {
+        background         #181825
+        statusline         #cdd6f4
+        separator          #45475a
+        focused_workspace  #b4befe #b4befe #11111b
+        active_workspace   #45475a #313244 #cdd6f4
+        inactive_workspace #181825 #181825 #a6adc8
+        urgent_workspace   #f38ba8 #f38ba8 #11111b
+        binding_mode       #f9e2af #f9e2af #11111b
+    }
+}
+
+# Aerospace workspace and directional bindings.
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+1 workspace 1
+bindsym $mod+2 workspace 2
+bindsym $mod+3 workspace 3
+bindsym $mod+4 workspace 4
+bindsym $mod+5 workspace 5
+bindsym $mod+6 workspace 6
+bindsym $mod+7 workspace 7
+bindsym $mod+8 workspace 8
+bindsym $mod+9 workspace 9
+bindsym $mod+0 workspace 0
+bindsym $mod+a workspace A
+bindsym $mod+c workspace C
+bindsym $mod+e workspace E
+bindsym $mod+i workspace I
+bindsym $mod+m workspace M
+bindsym $mod+n workspace N
+bindsym $mod+o workspace O
+bindsym $mod+s workspace S
+bindsym $mod+t workspace T
+bindsym $mod+v workspace V
+bindsym $mod+x workspace X
+bindsym $mod+z workspace Z
+bindsym $mod+Shift+1 move container to workspace 1
+bindsym $mod+Shift+2 move container to workspace 2
+bindsym $mod+Shift+3 move container to workspace 3
+bindsym $mod+Shift+4 move container to workspace 4
+bindsym $mod+Shift+5 move container to workspace 5
+bindsym $mod+Shift+6 move container to workspace 6
+bindsym $mod+Shift+7 move container to workspace 7
+bindsym $mod+Shift+8 move container to workspace 8
+bindsym $mod+Shift+9 move container to workspace 9
+bindsym $mod+Shift+0 move container to workspace 0
+bindsym $mod+Shift+a move container to workspace A
+bindsym $mod+Shift+c move container to workspace C
+bindsym $mod+Shift+e move container to workspace E
+bindsym $mod+Shift+i move container to workspace I
+bindsym $mod+Shift+m move container to workspace M
+bindsym $mod+Shift+n move container to workspace N
+bindsym $mod+Shift+o move container to workspace O
+bindsym $mod+Shift+s move container to workspace S
+bindsym $mod+Shift+t move container to workspace T
+bindsym $mod+Shift+v move container to workspace V
+bindsym $mod+Shift+x move container to workspace X
+bindsym $mod+Shift+z move container to workspace Z

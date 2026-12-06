@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Writing
+Comment=Open Neovim on workspace X
+Exec=xterm -class CrateWriting -title Writing -e nvim
+Icon=accessories-text-editor
+Terminal=false
+Categories=Utility;TextEditor;
+StartupWMClass=CrateWriting

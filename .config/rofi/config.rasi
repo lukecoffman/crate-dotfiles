@@ -1,0 +1,40 @@
+configuration {
+    modi: "drun,run,window";
+    terminal: "xterm";
+    font: "JetBrains Mono 13";
+    matching: "fuzzy";
+    show-icons: false;
+    display-drun: "Apps";
+    display-run: "Run";
+    display-window: "Windows";
+    drun-display-format: "{name}";
+    kb-cancel: "Escape,Alt+space";
+}
+@theme "/dev/null"
+* {
+    bg: #1e1e2e;
+    surface: #313244;
+    text: #cdd6f4;
+    muted: #a6adc8;
+    accent: #b4befe;
+    background-color: transparent;
+    text-color: @text;
+}
+window {
+    width: 55%;
+    background-color: @bg;
+    border: 2px;
+    border-color: @accent;
+    border-radius: 8px;
+}
+mainbox { children: [ inputbar, listview, mode-switcher ]; padding: 10px; spacing: 8px; }
+inputbar { children: [ prompt, entry ]; padding: 10px; spacing: 10px; background-color: @surface; }
+prompt { text-color: @accent; }
+entry { placeholder: "Search"; placeholder-color: @muted; }
+listview { lines: 7; fixed-height: false; scrollbar: false; spacing: 4px; }
+element { children: [ element-text ]; padding: 7px 10px; }
+element selected { background-color: @accent; text-color: @bg; }
+element-text { text-color: inherit; }
+mode-switcher { spacing: 4px; }
+button { padding: 5px; text-color: @muted; }
+button selected { background-color: @surface; text-color: @text; }

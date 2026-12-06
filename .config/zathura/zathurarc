@@ -1,0 +1,15 @@
+set font "JetBrains Mono 11"
+set default-bg "#1e1e2e"
+set default-fg "#cdd6f4"
+set statusbar-bg "#181825"
+set statusbar-fg "#cdd6f4"
+set inputbar-bg "#313244"
+set inputbar-fg "#cdd6f4"
+set completion-bg "#313244"
+set completion-fg "#cdd6f4"
+set completion-highlight-bg "#b4befe"
+set completion-highlight-fg "#11111b"
+set recolor false
+set recolor-darkcolor "#cdd6f4"
+set recolor-lightcolor "#1e1e2e"
+set adjust-open best-fit
