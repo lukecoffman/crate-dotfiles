@@ -12,12 +12,10 @@ Desktop and writing configuration for the Arch Linux ARM guest in Crate. Files a
 ## Get it onto the guest
 
 ```sh
-sudo pacman -S --needed github-cli
-gh auth login -h github.com -p https -w
-gh repo clone lukecoffman/crate-dotfiles ~/crate-dotfiles
+git clone https://github.com/lukecoffman/crate-dotfiles ~/crate-dotfiles
 ```
 
-For the login, open `github.com/login/device` on the Mac and enter the code the guest prints. Update later with `git -C ~/crate-dotfiles pull`.
+Update later with `git -C ~/crate-dotfiles pull`.
 
 ## Apply
 
